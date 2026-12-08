@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>shadowkitten · Roblox Scripter</title>
+  <meta name="description" content="Roblox scripter. Server-authoritative gameplay systems in typed Luau with Knit, ProfileStore and Rojo.">
+  <meta property="og:title" content="shadowkitten · Roblox Scripter">
+  <meta property="og:description" content="Server-authoritative gameplay systems in typed Luau.">
+  <meta property="og:image" content="assets/avatar.png">
+  <link rel="icon" href="assets/avatar.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="assets/avatar.png" alt=""> shadowkitten</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="avatar" src="assets/avatar.png" alt="shadowkitten avatar">
+      <div>
+        <p class="kicker">&lt;roblox scripter /&gt;</p>
+        <h1>Hi, I'm <span class="glow">shadowkitten</span></h1>
+        <p class="lead">I build gameplay systems for Roblox: inventories, pets, quests, placement, leaderboards and tower defense. The server owns the rules, the client only asks, and the code is typed and easy to extend.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn" href="https://github.com/nullcat404-bit" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2><span class="hash">#</span> Systems</h2>
+      <p class="sub">Each one is a full project with source code, ready to open in Roblox Studio.</p>
+      <div class="grid">
+
+        <article class="card">
+          <h3>Inventory System</h3>
+          <p>Server-authoritative inventory with stacking, drops and equippable tools.</p>
+          <ul>
+            <li>Inventory, Item and EquippableItem classes on the server</li>
+            <li>Custom UI that replaces the default backpack</li>
+            <li>Items defined in one config: category, rarity, stack size</li>
+          </ul>
+          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/InventorySystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Pet System</h3>
+          <p>Buy an egg, watch it hatch, keep the pet.</p>
+          <ul>
+            <li>Purchases validated on the server</li>
+            <li>Weighted odds per egg, shown in an odds panel</li>
+            <li>Hatch cinematic with camera and visual effects</li>
+          </ul>
+          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/PetSystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Quest System</h3>
+          <p>Defeat enemies, collect items and claim rewards.</p>
+          <ul>
+            <li>Quests defined in config by action type</li>
+            <li>Progress tracked on the server, rewards claimed through a validated request</li>
+            <li>Enemies, combat and drops included</li>
+          </ul>
+          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/QuestSystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Placement System</h3>
+          <p>Grid-based building placement with a live preview.</p>
+          <ul>
+            <li>Ghost preview that snaps to the grid</li>
+            <li>One validator shared by client and server</li>
+            <li>Every placement checked again on the server</li>
+          </ul>
+          <div class="tags"><span>Typed Luau</span><span>Rojo</span><span>No framework</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/PlacementSystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Global Leaderboard</h3>
+          <p>A coins leaderboard shared across every server.</p>
+          <ul>
+            <li>Top players stored in an OrderedDataStore</li>
+            <li>Refreshed on a timer, up to 50 rows</li>
+            <li>Reusable row component on the client</li>
+          </ul>
+          <div class="tags"><span>--!strict</span><span>Knit</span><span>ProfileStore</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/GlobalLeaderboardSystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+        <article class="card">
+          <h3>Tower Defense</h3>
+          <p>A lobby place and an arena place, connected by matchmaking.</p>
+          <ul>
+            <li>Reserved servers and teleports between places</li>
+            <li>Waves, enemies, towers and an object pool for effects</li>
+            <li>Spec tests for the Tower and Enemy classes</li>
+          </ul>
+          <div class="tags"><span>--!strict</span><span>Knit</span><span>Tests</span></div>
+          <a class="repo" href="https://github.com/nullcat404-bit/TowerDefenseSystem" target="_blank" rel="noopener">View code →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2><span class="hash">#</span> How I work</h2>
+      <div class="skills">
+        <div>
+          <h3>Secure by default</h3>
+          <p>The server validates every purchase, reward and placement. Exploiters can't skip it from the client.</p>
+        </div>
+        <div>
+          <h3>Typed and readable</h3>
+          <p>Typed Luau, small classes and config modules, so you can add items or quests without touching logic.</p>
+        </div>
+        <div>
+          <h3>Safe player data</h3>
+          <p>ProfileStore for saving, with session locking so data isn't lost or duplicated.</p>
+        </div>
+        <div>
+          <h3>Pro tooling</h3>
+          <p>Rojo, Wally and Git. Your project lives in a repo, not only inside a place file.</p>
+        </div>
+      </div>
+      <div class="stack">
+        <span>Luau</span><span>Knit</span><span>ProfileStore</span><span>Rojo</span><span>Wally</span><span>Git</span><span>OOP</span><span>DataStores</span><span>TeleportService</span>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2><span class="hash">#</span> Contact</h2>
+      <p class="sub">Open for commissions. Send me a message with what you need.</p>
+      <div class="cta">
+        <!-- TODO: add Discord / Roblox / Talent Hub links -->
+        <a class="btn primary" href="https://github.com/nullcat404-bit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 shadowkitten</footer>
+</body>
+</html>
