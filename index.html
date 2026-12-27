@@ -3,153 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>shadowkitten · Roblox Scripter</title>
-  <meta name="description" content="Roblox scripter. Server-authoritative gameplay systems in typed Luau with Knit, ProfileStore and Rojo.">
-  <meta property="og:title" content="shadowkitten · Roblox Scripter">
-  <meta property="og:description" content="Server-authoritative gameplay systems in typed Luau.">
-  <meta property="og:image" content="assets/avatar.png">
+  <title>shadowkitten - Roblox scripter</title>
+  <meta name="description" content="Roblox scripter. Pets, inventories, quests, placement and other systems for your game.">
+  <meta property="og:title" content="shadowkitten - Roblox scripter">
+  <meta property="og:description" content="Pets, inventories, quests, placement and other systems for your game.">
+  <meta property="og:image" content="https://nullcat404-bit.github.io/assets/avatar.png">
   <link rel="icon" href="assets/avatar.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="#top"><img src="assets/avatar.png" alt=""> shadowkitten</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <canvas id="night" aria-hidden="true"></canvas>
+
+  <svg width="0" height="0" aria-hidden="true">
+    <symbol id="cat-frame" viewBox="0 0 960 616">
+      <path class="tube" vector-effect="non-scaling-stroke" d="M40 612 H920 Q956 612 956 576 V130 C958 84 952 38 937 12 Q931 3 921 9 C880 30 842 56 818 74 H142 C118 56 80 30 39 9 Q29 3 23 12 C8 38 2 84 4 130 V576 Q4 612 40 612 Z"/>
+      <path class="core" vector-effect="non-scaling-stroke" d="M40 612 H920 Q956 612 956 576 V130 C958 84 952 38 937 12 Q931 3 921 9 C880 30 842 56 818 74 H142 C118 56 80 30 39 9 Q29 3 23 12 C8 38 2 84 4 130 V576 Q4 612 40 612 Z"/>
+      <path class="inner-ear" vector-effect="non-scaling-stroke" d="M33 72 C31 54 33 42 37 32 C58 43 78 56 96 70 M927 72 C929 54 927 42 923 32 C902 43 882 56 864 70"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <img src="assets/avatar.png" alt="Drawing of a tabby cat" width="150" height="150">
+    <div>
+      <h1>shadowkitten</h1>
+      <p>I script Roblox games. Mostly the parts players touch all the time: pets, inventories, quests, building and leaderboards.</p>
+      <p class="links"><a href="#work">Videos</a> <a href="#how">How I work</a> <a href="#contact">Contact</a></p>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <img class="avatar" src="assets/avatar.png" alt="shadowkitten avatar">
-      <div>
-        <p class="kicker">&lt;roblox scripter /&gt;</p>
-        <h1>Hi, I'm <span class="glow">shadowkitten</span></h1>
-        <p class="lead">I build gameplay systems for Roblox: inventories, pets, quests, placement, leaderboards and tower defense. The server owns the rules, the client only asks, and the code is typed and easy to extend.</p>
-        <div class="cta">
-          <a class="btn primary" href="#work">See my work</a>
-          <a class="btn" href="https://github.com/nullcat404-bit" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
-    </section>
-
+  <main>
     <section id="work">
-      <h2><span class="hash">#</span> Systems</h2>
-      <p class="sub">Gameplay systems I built from scratch, ready to drop into a game.</p>
-      <div class="grid">
+      <div class="work">
+        <div class="clip">
+          <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+          <video src="assets/videos/pet-system.mp4" poster="assets/videos/pet-system.jpg" muted loop playsinline controls preload="none"></video>
+        </div>
+        <div>
+          <h2>Pets and eggs</h2>
+          <p>Pick up coins, buy an egg and see what comes out. The odds are on top of every egg.</p>
+          <p>Pets go to an inventory, you equip up to three and they hop behind you. Better pets give more coins.</p>
+          <p class="note">The price, the odds and the team are decided on the server.</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Inventory System</h3>
-          <p>Server-authoritative inventory with stacking, drops and equippable tools.</p>
-          <ul>
-            <li>Inventory, Item and EquippableItem classes on the server</li>
-            <li>Custom UI that replaces the default backpack</li>
-            <li>Items defined in one config: category, rarity, stack size</li>
-          </ul>
-          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
-        </article>
+      <div class="pair">
+        <div class="small">
+          <div class="clip">
+            <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+            <video src="assets/videos/inventory.mp4" poster="assets/videos/inventory.jpg" muted loop playsinline controls preload="none"></video>
+          </div>
+          <h2>Inventory</h2>
+          <p>A hotbar and a bag. Items stack, you drag them around or throw them out, food gets eaten and tools go in your hand.</p>
+        </div>
+        <div class="small">
+          <div class="clip">
+            <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+            <video src="assets/videos/quests.mp4" poster="assets/videos/quests.jpg" muted loop playsinline controls preload="none"></video>
+          </div>
+          <h2>Quests</h2>
+          <p>The farmer wants mushrooms, has a slime problem and lost a kitten. Progress is saved if you leave halfway.</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Pet System</h3>
-          <p>Buy an egg, watch it hatch, keep the pet.</p>
-          <ul>
-            <li>Purchases validated on the server</li>
-            <li>Weighted odds per egg, shown in an odds panel</li>
-            <li>Hatch cinematic with camera and visual effects</li>
-          </ul>
-          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
-        </article>
+      <div class="work flip">
+        <div class="clip">
+          <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+          <video src="assets/videos/placement.mp4" poster="assets/videos/placement.jpg" muted loop playsinline controls preload="none"></video>
+        </div>
+        <div>
+          <h2>Building</h2>
+          <p>Build on a grid with other players. The preview turns red when a piece doesn't fit.</p>
+          <p>You can take your own pieces back, nobody else can.</p>
+          <p class="note">The server checks the spot again before it places anything.</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Quest System</h3>
-          <p>Defeat enemies, collect items and claim rewards.</p>
-          <ul>
-            <li>Quests defined in config by action type</li>
-            <li>Progress tracked on the server, rewards claimed through a validated request</li>
-            <li>Enemies, combat and drops included</li>
-          </ul>
-          <div class="tags"><span>Typed Luau</span><span>Knit</span><span>ProfileStore</span></div>
-        </article>
+      <div class="pair">
+        <div class="small">
+          <div class="clip">
+            <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+            <video src="assets/videos/tower-defense.mp4" poster="assets/videos/tower-defense.jpg" muted loop playsinline controls preload="none"></video>
+          </div>
+          <h2>Tower defense</h2>
+          <p>Four towers to place, upgrade and sell. Eight waves of slimes walk to the house, and a king comes with the last one.</p>
+        </div>
+        <div class="small">
+          <div class="clip">
+            <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+            <video src="assets/videos/leaderboard.mp4" poster="assets/videos/leaderboard.jpg" muted loop playsinline controls preload="none"></video>
+          </div>
+          <h2>Global leaderboard</h2>
+          <p>The best players from every server on a board, with statues of the top three. The names in the clip are made up.</p>
+        </div>
+      </div>
 
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Placement System</h3>
-          <p>Grid-based building placement with a live preview.</p>
-          <ul>
-            <li>Ghost preview that snaps to the grid</li>
-            <li>One validator shared by client and server</li>
-            <li>Every placement checked again on the server</li>
-          </ul>
-          <div class="tags"><span>Typed Luau</span><span>Rojo</span><span>No framework</span></div>
-        </article>
-
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Global Leaderboard</h3>
-          <p>A coins leaderboard shared across every server.</p>
-          <ul>
-            <li>Top players stored in an OrderedDataStore</li>
-            <li>Refreshed on a timer, up to 50 rows</li>
-            <li>Reusable row component on the client</li>
-          </ul>
-          <div class="tags"><span>--!strict</span><span>Knit</span><span>ProfileStore</span></div>
-        </article>
-
-        <article class="card">
-          <!-- media: <video src="assets/videos/NAME.mp4" controls muted playsinline preload="metadata"></video> -->
-          <h3>Tower Defense</h3>
-          <p>A lobby place and an arena place, connected by matchmaking.</p>
-          <ul>
-            <li>Reserved servers and teleports between places</li>
-            <li>Waves, enemies, towers and an object pool for effects</li>
-            <li>Spec tests for the Tower and Enemy classes</li>
-          </ul>
-          <div class="tags"><span>--!strict</span><span>Knit</span><span>Tests</span></div>
-        </article>
-
+      <div class="work">
+        <div class="clip">
+          <svg aria-hidden="true"><use href="#cat-frame"/></svg>
+          <video src="assets/videos/egg-heist.mp4" poster="assets/videos/egg-heist.jpg" muted loop playsinline controls preload="none"></video>
+        </div>
+        <div>
+          <h2>Egg stealing</h2>
+          <p>Break into a base, grab an egg and run home before the guard gets you. If you make it, the egg pays you every second.</p>
+          <p>You can also pay for a shield so nobody robs you for a while.</p>
+          <p class="note">You run slower while carrying an egg, and teleporting home with it doesn't count.</p>
+        </div>
       </div>
     </section>
 
-    <section id="skills">
-      <h2><span class="hash">#</span> How I work</h2>
-      <div class="skills">
-        <div>
-          <h3>Secure by default</h3>
-          <p>The server validates every purchase, reward and placement. Exploiters can't skip it from the client.</p>
-        </div>
-        <div>
-          <h3>Typed and readable</h3>
-          <p>Typed Luau, small classes and config modules, so you can add items or quests without touching logic.</p>
-        </div>
-        <div>
-          <h3>Safe player data</h3>
-          <p>ProfileStore for saving, with session locking so data isn't lost or duplicated.</p>
-        </div>
-        <div>
-          <h3>Pro tooling</h3>
-          <p>Rojo, Wally and Git. Your project lives in a repo, not only inside a place file.</p>
-        </div>
-      </div>
-      <div class="stack">
-        <span>Luau</span><span>Knit</span><span>ProfileStore</span><span>Rojo</span><span>Wally</span><span>Git</span><span>OOP</span><span>DataStores</span><span>TeleportService</span>
-      </div>
+    <section id="how">
+      <h2>How I work</h2>
+      <p>The server checks everything that matters: purchases, rewards, where you place things. An exploiter can change their own screen, not your game.</p>
+      <p>Prices, odds and items live in config files, so you can change them later without asking me. Player data is saved with ProfileStore.</p>
+      <p>I write typed Luau and use Knit, Rojo, Wally and Git.</p>
     </section>
 
-    <section id="contact" class="contact">
-      <h2><span class="hash">#</span> Contact</h2>
-      <p class="sub">Open for commissions. Send me a message with what you need.</p>
-      <div class="cta">
-        <!-- TODO: add Discord / Roblox / Talent Hub links -->
-        <a class="btn primary" href="https://github.com/nullcat404-bit" target="_blank" rel="noopener">GitHub</a>
-      </div>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Open for commissions. Tell me what your game needs.</p>
+      <p>Discord: <strong class="handle">nullcat.404</strong></p>
+      <p class="links"><a href="https://www.roblox.com/users/7387456677/profile" target="_blank" rel="noopener">Roblox</a> <a href="https://devforum.roblox.com/u/shadowkitten0111" target="_blank" rel="noopener">DevForum</a> <a href="https://github.com/nullcat404-bit" target="_blank" rel="noopener">GitHub</a></p>
     </section>
   </main>
 
-  <footer>© 2026 shadowkitten</footer>
+  <script src="night.js"></script>
+  <script>
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const watcher = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      }
+    }, { threshold: 0.5 });
+    if (!calm) document.querySelectorAll("video").forEach((video) => watcher.observe(video));
+  </script>
 </body>
 </html>
